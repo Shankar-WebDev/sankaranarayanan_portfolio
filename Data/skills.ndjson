@@ -1,0 +1,47 @@
+{"_type":"skill","_id":"skill-react","name":"React","category":"frontend","proficiency":"expert","percentage":95,"yearsOfExperience":2,"color":"#61DAFB"}
+{"_type":"skill","_id":"skill-nextjs","name":"Next.js","category":"frontend","proficiency":"expert","percentage":92,"yearsOfExperience":2,"color":"#000000"}
+{"_type":"skill","_id":"skill-typescript","name":"TypeScript","category":"frontend","proficiency":"expert","percentage":93,"yearsOfExperience":2,"color":"#3178C6"}
+{"_type":"skill","_id":"skill-tailwind","name":"Tailwind CSS","category":"frontend","proficiency":"expert","percentage":95,"yearsOfExperience":2,"color":"#06B6D4"}
+{"_type":"skill","_id":"skill-accessibility","name":"Web Accessibility","category":"frontend","proficiency":"advanced","percentage":85,"yearsOfExperience":2,"color":"#FFB400"}
+{"_type":"skill","_id":"skill-react-native","name":"React Native","category":"mobile","proficiency":"advanced","percentage":85,"yearsOfExperience":2,"color":"#FFB400"}
+{"_type":"skill","_id":"skill-expo","name":"Expo","category":"mobile","proficiency":"advanced","percentage":85,"yearsOfExperience":2,"color":"#FFB400"}
+
+{"_type":"skill","_id":"skill-nodejs","name":"Node.js","category":"backend","proficiency":"expert","percentage":94,"yearsOfExperience":2,"color":"#339933"}
+{"_type":"skill","_id":"skill-python","name":"Python","category":"backend","proficiency":"advanced","percentage":87,"yearsOfExperience":2,"color":"#3776AB"}
+{"_type":"skill","_id":"skill-restapi","name":"REST API Design","category":"backend","proficiency":"expert","percentage":91,"yearsOfExperience":2,"color":"#FF6F61"}
+{"_type":"skill","_id":"skill-grpc","name":"gRPC","category":"robotics","proficiency":"expert","percentage":75,"yearsOfExperience":2,"color":"#0A86FF"}
+{"_type":"skill","_id":"skill-websockets","name":"WebSockets","category":"backend","proficiency":"advanced","percentage":78,"yearsOfExperience":2,"color":"#FF5722"}
+{"_type":"skill","_id":"skill-graphql","name":"GraphQL","category":"backend","proficiency":"advanced","percentage":83,"yearsOfExperience":2,"color":"#E535AB"}
+
+{"_type":"skill","_id":"skill-postgresql","name":"PostgreSQL","category":"database","proficiency":"advanced","percentage":89,"yearsOfExperience":2,"color":"#336791"}
+{"_type":"skill","_id":"skill-mongodb","name":"MongoDB","category":"database","proficiency":"advanced","percentage":85,"yearsOfExperience":2,"color":"#47A248"}
+{"_type":"skill","_id":"skill-redis","name":"Redis","category":"database","proficiency":"advanced","percentage":80,"yearsOfExperience":2,"color":"#DC382D"}
+{"_type":"skill","_id":"skill-mysql","name":"MySQL","category":"database","proficiency":"advanced","percentage":80,"yearsOfExperience":2,"color":"#4479A1"}
+{"_type":"skill","_id":"skill-neonDb","name":"NeonDb","category":"database","proficiency":"advanced","percentage":80,"yearsOfExperience":2,"color":"#4479A1"}
+
+{"_type":"skill","_id":"skill-docker","name":"Docker","category":"devops","proficiency":"advanced","percentage":90,"yearsOfExperience":2,"color":"#2496ED"}
+{"_type":"skill","_id":"skill-github-actions","name":"GitHub Actions","category":"devops","proficiency":"advanced","percentage":85,"yearsOfExperience":2,"color":"#2088FF"}
+{"_type":"skill","_id":"skill-vercel","name":"Vercel","category":"devops","proficiency":"expert","percentage":90,"yearsOfExperience":2,"color":"#000000"}
+
+{"_type":"skill","_id":"skill-figma","name":"Figma","category":"design","proficiency":"intermediate","percentage":70,"yearsOfExperience":2,"color":"#F24E1E"}
+{"_type":"skill","_id":"skill-responsive-design","name":"Responsive Design","category":"design","proficiency":"expert","percentage":93,"yearsOfExperience":2,"color":"#00AEEF"}
+
+{"_type":"skill","_id":"skill-ros2","name":"ROS2 (Humble)","category":"robotics","proficiency":"advanced","percentage":85,"yearsOfExperience":1.5,"color":"#FF5733"}
+{"_type":"skill","_id":"skill-dds","name":"DDS Middleware","category":"robotics","proficiency":"advanced","percentage":80,"yearsOfExperience":1.5,"color":"#33C1FF"}
+{"_type":"skill","_id":"skill-robot-telemetry","name":"Robot Telemetry","category":"robotics","proficiency":"advanced","percentage":82,"yearsOfExperience":1.5,"color":"#FFB600"}
+{"_type":"skill","_id":"skill-zenoh","name":"Zenoh Restfull Middleware","category":"robotics","proficiency":"advanced","percentage":82,"yearsOfExperience":1.5,"color":"#8E44AD"}
+
+{"_type":"skill","_id":"skill-git","name":"Git","category":"tools","proficiency":"expert","percentage":97,"yearsOfExperience":2,"color":"#F05032"}
+{"_type":"skill","_id":"skill-jest","name":"Jest","category":"tools","proficiency":"expert","percentage":60,"yearsOfExperience":1,"color":"#C21325"}
+{"_type":"skill","_id":"skill-agile","name":"Agile/Scrum","category":"soft-skills","proficiency":"expert","percentage":92,"yearsOfExperience":2,"color":"#FF9800"}
+{"_type":"skill","_id":"skill-leadership","name":"Technical Leadership","category":"soft-skills","proficiency":"advanced","percentage":85,"yearsOfExperience":2,"color":"#4CAF50"}
+{"_type":"skill","_id":"skill-communication","name":"Communication","category":"soft-skills","proficiency":"expert","percentage":90,"yearsOfExperience":2,"color":"#2196F3"}
+{"_type":"skill","_id":"skill-problem-solving","name":"Problem Solving","category":"soft-skills","proficiency":"expert","percentage":95,"yearsOfExperience":2,"color":"#9C27B0"}
+
+
+{"_type":"skill","_id":"skill-webrtc","name":"WebRTC","category":"robotics","proficiency":"advanced","percentage":80,"yearsOfExperience":1}
+{"_type":"skill","_id":"skill-trpc","name":"tRPC","category":"backend","proficiency":"advanced","percentage":78,"yearsOfExperience":1}
+{"_type":"skill","_id":"skill-inngest","name":"Inngest","category":"ai-automation","proficiency":"intermediate","percentage":70,"yearsOfExperience":1}
+{"_type":"skill","_id":"skill-convex","name":"Convex","category":"backend","proficiency":"intermediate","percentage":68,"yearsOfExperience":1}
+{"_type":"skill","_id":"skill-authjs","name":"Auth.js","category":"backend","proficiency":"advanced","percentage":75,"yearsOfExperience":1}
+{"_type":"skill","_id":"skill-openai","name":"OpenAI","category":"ai-automation","proficiency":"advanced","percentage":75,"yearsOfExperience":1}
