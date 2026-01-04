@@ -433,7 +433,7 @@ export type Skill = {
   _updatedAt: string;
   _rev: string;
   name?: string;
-  category?: "backend" | "frontend" | "robotics" | "devops" | "database" | "mobile" | "design" | "ai-automation" | "tools" | "soft-skills";
+  category?: "backend" | "frontend" | "robotics" | "mobile" | "database" | "devops" | "ai-automation" | "design" | "tools" | "soft-skills";
   categoryOrder?: number;
   proficiency?: "beginner" | "intermediate" | "advanced" | "expert";
   percentage?: number;
@@ -1012,10 +1012,11 @@ export type PROJECTS_QUERYResult = Array<{
 
 // Source: ./components/sections/SkillsSection.tsx
 // Variable: SKILLS_QUERY
-// Query: *[_type == "skill"] | order(category asc, order asc){  name,  category,  proficiency,  percentage,  yearsOfExperience,  color}
+// Query: *[_type == "skill"] | order(categoryOrder asc, percentage desc){  name,  category,  categoryOrder,  proficiency,  percentage,  yearsOfExperience,  color}
 export type SKILLS_QUERYResult = Array<{
   name: string | null;
   category: "ai-automation" | "backend" | "database" | "design" | "devops" | "frontend" | "mobile" | "robotics" | "soft-skills" | "tools" | null;
+  categoryOrder: number | null;
   proficiency: "advanced" | "beginner" | "expert" | "intermediate" | null;
   percentage: number | null;
   yearsOfExperience: number | null;
@@ -1033,6 +1034,6 @@ declare module "@sanity/client" {
     "*[_type == \"experience\"] | order(startDate desc){\n  company,\n  position,\n  employmentType,\n  location,\n  startDate,\n  endDate,\n  current,\n  description,\n  responsibilities,\n  achievements,\n  technologies[]->{name, category},\n  companyLogo,\n  companyWebsite\n}": EXPERIENCE_QUERYResult;
     "*[_id == \"singleton-profile\"][0]{\n  firstName,\n  lastName,\n  headline,\n  headlineStaticText,\n  headlineAnimatedWords,\n  headlineAnimationDuration,\n  shortBio,\n  email,\n  phone,\n  location,\n  availability,\n  socialLinks,\n  yearsOfExperience,\n  profileImage\n}": HERO_QUERYResult;
     "*[_type == \"project\" && featured == true] | order(order asc)[0...6]{\n  title,\n  slug,\n  tagline,\n  category,\n  liveUrl,\n  githubUrl,\n  coverImage,\n  technologies[]->{name, category, color}\n}": PROJECTS_QUERYResult;
-    "*[_type == \"skill\"] | order(category asc, order asc){\n  name,\n  category,\n  proficiency,\n  percentage,\n  yearsOfExperience,\n  color\n}": SKILLS_QUERYResult;
+    "*[_type == \"skill\"] | order(categoryOrder asc, percentage desc){\n  name,\n  category,\n  categoryOrder,\n  proficiency,\n  percentage,\n  yearsOfExperience,\n  color\n}": SKILLS_QUERYResult;
   }
 }

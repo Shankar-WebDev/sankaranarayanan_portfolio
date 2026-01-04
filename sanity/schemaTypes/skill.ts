@@ -4,11 +4,19 @@ export default defineType({
   name: "skill",
   title: "Skills",
   type: "document",
+  // Optional: Default sorting by Category Order, then Proficiency
+  orderings: [
+    {
+      title: "Category Order",
+      name: "categoryOrderAsc",
+      by: [
+        { field: "categoryOrder", direction: "asc" },
+        { field: "percentage", direction: "desc" },
+      ],
+    },
+  ],
 
   fields: [
-    // =========================
-    // SKILL NAME
-    // =========================
     defineField({
       name: "name",
       title: "Skill Name",
@@ -16,9 +24,6 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
 
-    // =========================
-    // CATEGORY
-    // =========================
     defineField({
       name: "category",
       title: "Category",
@@ -28,32 +33,27 @@ export default defineType({
           { title: "Backend", value: "backend" },
           { title: "Frontend", value: "frontend" },
           { title: "Robotics / ROS", value: "robotics" },
-          { title: "DevOps", value: "devops" },
-          { title: "Database", value: "database" },
           { title: "Mobile", value: "mobile" },
+          { title: "Database", value: "database" },
+          { title: "DevOps", value: "devops" },
+          { title: "AI & Automation", value: "ai-automation" }, // ✅ This fixes your specific issue
           { title: "Design", value: "design" },
-          { title: "AI", value: "ai-automation" },
           { title: "Tools", value: "tools" },
-          { title: "Soft-skills", value: "soft-skills" },
+          { title: "Soft Skills", value: "soft-skills" },
         ],
       },
       validation: (Rule) => Rule.required(),
     }),
 
-    // =========================
-    // CATEGORY ORDER  👈 ADD THIS
-    // =========================
     defineField({
       name: "categoryOrder",
       title: "Category Order",
       type: "number",
-      description: "Controls category priority in UI (lower = higher priority)",
-      validation: (Rule) => Rule.required().min(1).max(99),
+      description:
+        "1=Backend,2=Frontend, 3=Robotics, 4=Mobile, 5=Database, 6=DevOps, 7=AI, 8=Design, 9=Tools, 10=Soft Skills",
+      validation: (Rule) => Rule.required().min(1).max(20),
     }),
 
-    // =========================
-    // PROFICIENCY
-    // =========================
     defineField({
       name: "proficiency",
       title: "Proficiency Level",
@@ -85,8 +85,15 @@ export default defineType({
 
     defineField({
       name: "color",
-      title: "Brand Color",
+      title: "Brand Color (Hex)",
       type: "string",
+      description: "Example: #61DAFB",
+      // ✅ ADDED REQUIRED: Prevents skills from breaking if they lack a color
+      validation: (Rule) =>
+        Rule.required().regex(/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/, {
+          name: "hex", // Optional: Checks if it is a valid hex code
+          invert: false,
+        }),
     }),
   ],
 });

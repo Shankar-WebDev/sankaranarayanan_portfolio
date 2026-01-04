@@ -24,23 +24,22 @@ interface SkillsChartProps {
 /**
  * Category labels & ordering tuned for
  * Robotics Web & System Engineer
+ * * ✅ UPDATED: Keys now match Sanity data exactly.
  */
 const CATEGORY_META: Record<
   string,
   { label: string; order: number }
 > = {
   robotics: { label: "Robotics & ROS", order: 1 },
-  realtime: { label: "Real-Time & Communication", order: 2 },
-  system: { label: "System Engineering", order: 3 },
-  backend: { label: "Backend & APIs", order: 4 },
-  frontend: { label: "Web Frontend", order: 5 },
-  "containers-networking": {
-    label: "Containers & Networking",
-    order: 6,
-  },
-  database: { label: "Databases", order: 7 },
-  mobile: { label: "Mobile Development", order: 8 },
-  tools: { label: "Development Tools", order: 9 },
+  "ai-automation": { label: "AI & Automation", order: 2 }, // Added this
+  backend: { label: "Backend & Systems", order: 3 },
+  frontend: { label: "Web Frontend", order: 4 },
+  mobile: { label: "Mobile Development", order: 5 },
+  database: { label: "Databases", order: 6 },
+  devops: { label: "DevOps & Cloud", order: 7 }, // Renamed from 'containers-networking'
+  design: { label: "Design & UX", order: 8 },
+  tools: { label: "Tools & Testing", order: 9 },
+  "soft-skills": { label: "Leadership & Soft Skills", order: 10 },
   other: { label: "Other", order: 99 },
 };
 
@@ -51,9 +50,13 @@ export function SkillsChart({ skills }: SkillsChartProps) {
   const groupedSkills = new Map<string, Skill[]>();
 
   for (const skill of skills) {
-    const category = skill.category ?? "other";
-    groupedSkills.set(category, [
-      ...(groupedSkills.get(category) ?? []),
+    // If the category from Sanity exists in our META map, use it. Otherwise 'other'.
+    const categoryKey = skill.category && CATEGORY_META[skill.category] 
+      ? skill.category 
+      : "other";
+      
+    groupedSkills.set(categoryKey, [
+      ...(groupedSkills.get(categoryKey) ?? []),
       skill,
     ]);
   }
@@ -65,96 +68,96 @@ export function SkillsChart({ skills }: SkillsChartProps) {
       (CATEGORY_META[b]?.order ?? 50)
   );
 
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      {sortedCategories.map(([category, categorySkills]) => {
-        if (!categorySkills.length) return null;
+/* ... existing imports and types ... */
 
-        const displayLabel =
-          CATEGORY_META[category]?.label ?? "Other";
+return (
+  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    {sortedCategories.map(([category, categorySkills]) => {
+      if (!categorySkills.length) return null;
 
-        const chartData = categorySkills.map((skill) => ({
-          name: skill.name ?? "Unknown",
-          proficiency: skill.percentage ?? 0,
-          fill: skill.color ?? "hsl(var(--primary))",
-        }));
+      const displayLabel = CATEGORY_META[category]?.label ?? "Other";
 
-        const chartConfig = {
-          proficiency: {
-            label: "Proficiency",
-            color: "hsl(var(--primary))",
-          },
-        } satisfies ChartConfig;
+      const chartData = categorySkills.map((skill) => ({
+        name: skill.name ?? "Unknown",
+        proficiency: skill.percentage ?? 0,
+        fill: skill.color ?? "hsl(var(--primary))",
+      }));
 
-        const chartHeight = Math.max(140, categorySkills.length * 32);
+      const chartConfig = {
+        proficiency: {
+          label: "Proficiency",
+          color: "hsl(var(--primary))",
+        },
+      } satisfies ChartConfig;
 
-        return (
-          <div
-            key={category}
-            className="rounded-xl border bg-card overflow-hidden transition-all hover:shadow-lg hover:border-primary/50"
-          >
-            {/* Header */}
-            <div className="border-b bg-muted/50 px-4 py-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold">
-                  {displayLabel}
-                </h3>
-                <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary font-medium">
-                  {categorySkills.length}
-                </span>
-              </div>
-            </div>
+      // Adjust height: Higher multiplier for better spacing
+      const chartHeight = Math.max(160, categorySkills.length * 40);
 
-            {/* Chart */}
-            <div className="p-4">
-              <ChartContainer
-                id={`skills-${category}`}
-                config={chartConfig}
-                style={{ height: chartHeight }}
-              >
-                <BarChart
-                  data={chartData}
-                  layout="vertical"
-                  margin={{ left: 0, right: 28, top: 5, bottom: 5 }}
-                >
-                  <XAxis type="number" hide domain={[0, 100]} />
-                  <YAxis
-                    dataKey="name"
-                    type="category"
-                    width={90}
-                    tickLine={false}
-                    axisLine={false}
-                    tickMargin={8}
-                    className="text-xs"
-                  />
-                  <ChartTooltip
-                    cursor={false}
-                    content={
-                      <ChartTooltipContent
-                        indicator="line"
-                        nameKey="proficiency"
-                      />
-                    }
-                  />
-                  <Bar
-                    dataKey="proficiency"
-                    radius={[0, 6, 6, 0]}
-                    barSize={18}
-                  >
-                    <LabelList
-                      dataKey="proficiency"
-                      position="right"
-                      offset={4}
-                      className="fill-foreground text-[10px] font-medium"
-                      formatter={(v: number) => `${v}%`}
-                    />
-                  </Bar>
-                </BarChart>
-              </ChartContainer>
+      return (
+        <div
+          key={category}
+          className="rounded-xl border bg-card overflow-hidden transition-all hover:shadow-lg hover:border-primary/50 flex flex-col"
+        >
+          {/* Header */}
+          <div className="border-b bg-muted/50 px-4 py-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold">{displayLabel}</h3>
+              <span className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary font-medium">
+                {categorySkills.length}
+              </span>
             </div>
           </div>
-        );
-      })}
-    </div>
-  );
+
+          {/* Chart Container */}
+          <div className="p-4 flex-1 flex items-center">
+            <ChartContainer
+              id={`skills-${category}`}
+              config={chartConfig}
+              className="w-full"
+              style={{ height: chartHeight }}
+            >
+              <BarChart
+                data={chartData}
+                layout="vertical"
+                margin={{ left: -10, right: 40, top: 10, bottom: 10 }} // Adjusted margins
+              >
+                {/* FIXED: Force domain to 100 so bars are scaled equally */}
+                <XAxis type="number" hide domain={[0, 100]} />
+                
+                <YAxis
+                  dataKey="name"
+                  type="category"
+                  width={110} // Increased width for longer skill names
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={10}
+                  className="text-xs font-medium fill-muted-foreground"
+                />
+                
+                <ChartTooltip
+                  cursor={false}
+                  content={<ChartTooltipContent indicator="line" />}
+                />
+                
+                <Bar
+                  dataKey="proficiency"
+                  radius={[0, 4, 4, 0]}
+                  barSize={24} // Slightly thicker bars for better visibility
+                >
+                  <LabelList
+                    dataKey="proficiency"
+                    position="right"
+                    offset={12}
+                    className="fill-foreground text-[11px] font-bold"
+                    formatter={(v: number) => `${v}%`}
+                  />
+                </Bar>
+              </BarChart>
+            </ChartContainer>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+);
 }

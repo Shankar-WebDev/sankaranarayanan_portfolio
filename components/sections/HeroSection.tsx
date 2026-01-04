@@ -5,6 +5,17 @@ import { LayoutTextFlip } from "@/components/ui/layout-text-flip";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
 import { ProfileImage } from "@/components/ProfileImage";
+// ADD THESE IMPORTS
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Bot, Code, Download, FileText } from "lucide-react";
+import { ResumeDownload } from "../ResumeDownloader";
 
 const HERO_QUERY = defineQuery(`*[_id == "singleton-profile"][0]{
   firstName,
@@ -33,33 +44,15 @@ export async function HeroSection() {
       id="home"
       className="relative min-h-screen flex items-center justify-center px-6 py-20 overflow-hidden"
     >
-      {/* ================= BACKGROUND LAYERS ================= */}
+      <BackgroundRippleEffect rows={8} cols={27} cellSize={56} />
 
-      {/* Ripple Effect (ambient, not separate) */}
-      <BackgroundRippleEffect
-        rows={8}
-        cols={27}
-        cellSize={56}
-        // className="opacity-55"
-      />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/40 to-background/90" />
 
-      {/* Gradient blend to merge ripple with page */}
-      <div
-        className="absolute inset-0 bg-gradient-to-b
-                   from-background/70 via-background/40 to-background/90"
-      />
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('/noise.png')]" />
 
-      {/* Subtle noise texture (optional but recommended) */}
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none
-                   bg-[url('/noise.png')]"
-      />
-
-      {/* ================= CONTENT ================= */}
       <div className="relative z-10 container mx-auto max-w-6xl">
         <div className="@container">
           <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-8 @lg:gap-12 items-center">
-            {/* Text Content */}
             <div className="@container/hero space-y-4 @md/hero:space-y-6">
               <h1 className="text-4xl @md/hero:text-5xl @lg/hero:text-7xl font-bold tracking-tight">
                 {profile.firstName}{" "}
@@ -84,29 +77,32 @@ export async function HeroSection() {
                 {profile.shortBio}
               </p>
 
-              {/* Social Links */}
-              {profile.socialLinks && (
-                <div className="flex flex-wrap gap-3 @md/hero:gap-4 pt-4">
-                  {profile.socialLinks.github && (
-                    <Link
-                      href={profile.socialLinks.github}
-                      target="_blank"
-                      className="px-4 py-2 @md/hero:px-6 @md/hero:py-3 rounded-lg border hover:bg-accent transition-colors"
-                    >
-                      GitHub
-                    </Link>
-                  )}
-                  {profile.socialLinks.linkedin && (
-                    <Link
-                      href={profile.socialLinks.linkedin}
-                      target="_blank"
-                      className="px-4 py-2 @md/hero:px-6 @md/hero:py-3 rounded-lg border hover:bg-accent transition-colors"
-                    >
-                      LinkedIn
-                    </Link>
-                  )}
-                </div>
-              )}
+              {/* Social Links & Updated Resume Logic */}
+              <div className="flex flex-wrap gap-3 @md/hero:gap-4 pt-4">
+                {profile.socialLinks?.github && (
+                  <Link
+                    href={profile.socialLinks.github}
+                    target="_blank"
+                    className="px-4 py-2 @md/hero:px-6 @md/hero:py-3 rounded-lg border hover:bg-accent transition-colors"
+                  >
+                    GitHub
+                  </Link>
+                )}
+
+                {profile.socialLinks?.linkedin && (
+                  <Link
+                    href={profile.socialLinks.linkedin}
+                    target="_blank"
+                    className="px-4 py-2 @md/hero:px-6 @md/hero:py-3 rounded-lg border hover:bg-accent transition-colors"
+                  >
+                    LinkedIn
+                  </Link>
+                )}
+
+                {/* ================= DUAL RESUME DIALOG ================= */}
+                {/* Use the new Client Component here */}
+                <ResumeDownload />
+              </div>
 
               {/* Meta Info */}
               <div className="flex flex-wrap gap-4 @md/hero:gap-6 pt-4 text-xs @md/hero:text-sm text-muted-foreground">
@@ -131,7 +127,6 @@ export async function HeroSection() {
               </div>
             </div>
 
-            {/* Profile Image */}
             {profile.profileImage && (
               <ProfileImage
                 imageUrl={urlFor(profile.profileImage)

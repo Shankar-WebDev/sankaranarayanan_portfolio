@@ -39,9 +39,9 @@
 {"_type":"skill","_id":"skill-problem-solving","name":"Problem Solving","category":"soft-skills","proficiency":"expert","percentage":95,"yearsOfExperience":2,"color":"#9C27B0"}
 
 
-{"_type":"skill","_id":"skill-webrtc","name":"WebRTC","category":"robotics","proficiency":"advanced","percentage":80,"yearsOfExperience":1}
-{"_type":"skill","_id":"skill-trpc","name":"tRPC","category":"backend","proficiency":"advanced","percentage":78,"yearsOfExperience":1}
-{"_type":"skill","_id":"skill-inngest","name":"Inngest","category":"ai-automation","proficiency":"intermediate","percentage":70,"yearsOfExperience":1}
-{"_type":"skill","_id":"skill-convex","name":"Convex","category":"backend","proficiency":"intermediate","percentage":68,"yearsOfExperience":1}
-{"_type":"skill","_id":"skill-authjs","name":"Auth.js","category":"backend","proficiency":"advanced","percentage":75,"yearsOfExperience":1}
-{"_type":"skill","_id":"skill-openai","name":"OpenAI","category":"ai-automation","proficiency":"advanced","percentage":75,"yearsOfExperience":1}
+{"_type":"skill","_id":"skill-webrtc","name":"WebRTC","category":"robotics","proficiency":"advanced","percentage":80,"yearsOfExperience":1,"color":"#333333"}
+{"_type":"skill","_id":"skill-trpc","name":"tRPC","category":"backend","proficiency":"advanced","percentage":78,"yearsOfExperience":1,"color":"#2596BE"}
+{"_type":"skill","_id":"skill-inngest","name":"Inngest","category":"ai-automation","proficiency":"intermediate","percentage":70,"yearsOfExperience":1,"color":"#FA5023"}
+{"_type":"skill","_id":"skill-convex","name":"Convex","category":"backend","proficiency":"intermediate","percentage":68,"yearsOfExperience":1,"color":"#22C55E"}
+{"_type":"skill","_id":"skill-authjs","name":"Auth.js","category":"backend","proficiency":"advanced","percentage":75,"yearsOfExperience":1,"color":"#000000"}
+{"_type":"skill","_id":"skill-openai","name":"OpenAI","category":"ai-automation","proficiency":"advanced","percentage":75,"yearsOfExperience":1,"color":"#10A37F"}

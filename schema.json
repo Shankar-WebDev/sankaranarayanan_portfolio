@@ -2773,7 +2773,7 @@
             },
             {
               "type": "string",
-              "value": "devops"
+              "value": "mobile"
             },
             {
               "type": "string",
@@ -2781,15 +2781,15 @@
             },
             {
               "type": "string",
-              "value": "mobile"
-            },
-            {
-              "type": "string",
-              "value": "design"
+              "value": "devops"
             },
             {
               "type": "string",
               "value": "ai-automation"
+            },
+            {
+              "type": "string",
+              "value": "design"
             },
             {
               "type": "string",

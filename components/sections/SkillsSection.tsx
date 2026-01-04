@@ -2,16 +2,15 @@ import { defineQuery } from "next-sanity";
 import { sanityFetch } from "@/sanity/lib/live";
 import { SkillsChart } from "@/components/SkillsChart";
 
-const SKILLS_QUERY =
-  defineQuery(`*[_type == "skill"] | order(category asc, order asc){
+const SKILLS_QUERY = defineQuery(`*[_type == "skill"] | order(categoryOrder asc, percentage desc){
   name,
   category,
+  categoryOrder,
   proficiency,
   percentage,
   yearsOfExperience,
   color
 }`);
-
 export async function SkillsSection() {
   const { data: skills } = await sanityFetch({ query: SKILLS_QUERY });
 
