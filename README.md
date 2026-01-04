@@ -1,36 +1,136 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+🚀 Sankaranarayanan – Developer Portfolio
 
-## Getting Started
+Welcome to my personal portfolio website!
+This project showcases my skills, projects, and experience in Web Development, Robotics, and System Engineering with a modern, high-performance tech stack.
 
-First, run the development server:
+🌐 Live Demo: (add your deployed URL here)
+📄 Resume: (optional link)
 
-```bash
+🧑‍💻 About Me
+
+I’m Sankaranarayanan, a passionate Frontend & Robotics Engineer with experience in building:
+
+Scalable web applications
+
+Real-time systems
+
+Robotics interfaces and control dashboards
+
+Clean, responsive, and interactive UIs
+
+I enjoy working at the intersection of web technologies and robotics, focusing on performance, usability, and system design.
+
+🛠️ Tech Stack
+Frontend
+
+Next.js (App Router)
+
+React
+
+TypeScript
+
+Tailwind CSS
+
+Framer Motion
+
+Backend / CMS
+
+Sanity CMS (Content Management)
+
+Next Sanity Live API
+
+Node.js
+
+Authentication
+
+Clerk
+
+Tooling & Deployment
+
+Vercel
+
+Git & GitHub
+
+ESLint & Prettier
+
+✨ Features
+
+⚡ Fast and SEO-friendly Next.js App Router
+
+🎨 Modern UI with smooth animations
+
+🌙 Dark / Light mode support
+
+🧠 CMS-driven content using Sanity
+
+🔐 Secure authentication with Clerk
+
+📱 Fully responsive design
+
+🧩 Reusable components & clean architecture
+
+🎯 Interactive background effects & micro-interactions
+
+📂 Project Structure
+.
+├── app/                # Next.js App Router
+├── components/         # Reusable UI components
+├── sanity/             # Sanity client, schemas & queries
+├── lib/                # Utilities & helpers
+├── public/             # Static assets
+├── styles/             # Global styles
+└── README.md
+
+⚙️ Environment Variables
+
+Create a .env.local file and add:
+
+NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
+NEXT_PUBLIC_SANITY_DATASET=production
+SANITY_API_TOKEN=your_sanity_token
+
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_key
+CLERK_SECRET_KEY=your_clerk_secret
+
+🚀 Getting Started
+1️⃣ Clone the repository
+git clone https://github.com/your-username/your-portfolio.git
+cd your-portfolio
+
+2️⃣ Install dependencies
+npm install
+
+3️⃣ Run the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open http://localhost:3000
+ in your browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+🧠 Sanity Setup
 
-## Learn More
+Create a project at sanity.io
 
-To learn more about Next.js, take a look at the following resources:
+Configure schemas (projects, skills, experience, etc.)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Generate an API token with create permissions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Add the token to .env.local
 
-## Deploy on Vercel
+📸 Screenshots (Optional)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Add screenshots or GIFs of your portfolio here
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+📬 Contact
+
+Email: your-email@example.com
+
+LinkedIn: https://linkedin.com/in/your-profile
+
+GitHub: https://github.com/your-username
+
+📄 License
+
+This project is open source and available under the MIT License.
+
+⭐ If you like this portfolio, feel free to star the repo!
